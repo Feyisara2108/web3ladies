@@ -1,6 +1,7 @@
 import { unstable_rethrow } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import type {
+  BlogPostRow,
   FeaturedCard,
   FeaturedItemRow,
   EventRow,
@@ -103,6 +104,17 @@ export async function getPublishedFounderStory(): Promise<FounderStoryRow | null
 /** All published events, newest first (the Events page splits upcoming/past). */
 export const getPublishedEvents = () =>
   fetchRows<EventRow>("events", [published], { column: "event_date", ascending: false });
+
+/** Published blog posts for Stories & Insights, newest first. */
+export const getPublishedPosts = () =>
+  fetchRows<BlogPostRow>("blog_posts", [published], { column: "published_at", ascending: false });
+
+export async function getPublishedPost(slug: string): Promise<BlogPostRow | null> {
+  const rows = await fetchRows<BlogPostRow>("blog_posts", [published, { column: "slug", value: slug }], {
+    column: "published_at",
+  });
+  return rows[0] ?? null;
+}
 
 export const getImpactHighlights = () =>
   fetchRows<ImpactHighlightRow>("impact_highlights", [published], { column: "display_order" });
