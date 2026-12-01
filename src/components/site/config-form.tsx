@@ -1,8 +1,16 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -19,6 +27,7 @@ import {
   type FormConfigData,
   type FormFieldConfig,
 } from "@/lib/form-configs";
+import { FORM_MESSAGES } from "@/lib/form-messages";
 
 type Values = Record<string, string>;
 
@@ -65,6 +74,8 @@ export function ConfigForm({
   );
   const [errors, setErrors] = useState<Values>({});
   const [submitting, setSubmitting] = useState(false);
+  const [successOpen, setSuccessOpen] = useState(false);
+  const successMessage = FORM_MESSAGES[formType];
 
   useEffect(() => {
     if (!isConfigured()) return;
@@ -128,7 +139,8 @@ export function ConfigForm({
       setSubmitting(false);
       return;
     }
-    toast.success("Submitted successfully!");
+    if (successMessage) setSuccessOpen(true);
+    else toast.success("Submitted successfully!");
     setValues(emptyValues(fields));
     setErrors({});
     setSubmitting(false);
@@ -183,6 +195,23 @@ export function ConfigForm({
           {submitting ? "Submitting..." : submitLabel}
         </Button>
       </form>
+
+      {successMessage && (
+        <Dialog open={successOpen} onOpenChange={setSuccessOpen}>
+          <DialogContent className="max-w-md rounded-2xl text-center">
+            <DialogHeader className="items-center text-center sm:text-center space-y-3">
+              <CheckCircle2 className="w-12 h-12 text-primary" />
+              <DialogTitle className="font-display text-2xl">{successMessage.popupTitle}</DialogTitle>
+              <DialogDescription className="text-base leading-relaxed">
+                {successMessage.popupMessage}
+              </DialogDescription>
+            </DialogHeader>
+            <Button className="rounded-full mt-2" onClick={() => setSuccessOpen(false)}>
+              Got it
+            </Button>
+          </DialogContent>
+        </Dialog>
+      )}
     </div>
   );
 }
