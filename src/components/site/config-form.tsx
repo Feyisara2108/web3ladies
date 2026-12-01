@@ -116,10 +116,14 @@ export function ConfigForm({
     setErrors(errs);
     if (Object.keys(errs).length > 0) return;
     setSubmitting(true);
-    const { error } = isConfigured()
-      ? await createClient().from("form_submissions").insert({ form_type: formType, data: values })
-      : { error: new Error("Supabase is not configured") };
-    if (error) {
+    const ok = await fetch("/api/forms", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ form_type: formType, data: values }),
+    })
+      .then((res) => res.ok)
+      .catch(() => false);
+    if (!ok) {
       toast.error("Something went wrong. Please try again.");
       setSubmitting(false);
       return;
