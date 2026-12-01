@@ -44,7 +44,7 @@ export const DEFAULT_FORM_CONFIGS: Record<string, FormConfigData> = {
       },
       {
         "name": "country",
-        "type": "textarea",
+        "type": "country",
         "label": "Country of Residence",
         "order": 2,
         "required": true,
@@ -53,16 +53,33 @@ export const DEFAULT_FORM_CONFIGS: Record<string, FormConfigData> = {
       {
         "name": "role",
         "type": "text",
-        "label": "Current role or area of interest",
+        "label": "Current role",
         "order": 3,
         "required": true,
-        "placeholder": "Current role or area of interest"
+        "placeholder": "Current role"
+      },
+      {
+        "name": "interest",
+        "type": "select",
+        "label": "Area of interest",
+        "order": 4,
+        "options": [
+          "Artificial Intelligence",
+          "Blockchain Development",
+          "Software Engineering",
+          "Product Management",
+          "Product Design",
+          "Content Writing",
+          "Others"
+        ],
+        "required": true,
+        "placeholder": "Area of interest"
       },
       {
         "name": "why",
         "type": "textarea",
         "label": "Why do you want to join Web3Ladies?",
-        "order": 4,
+        "order": 5,
         "required": true,
         "placeholder": "Why would you like to join Web3ladies?"
       },
@@ -70,7 +87,7 @@ export const DEFAULT_FORM_CONFIGS: Record<string, FormConfigData> = {
         "name": "level_of_knowledge",
         "type": "select",
         "label": "What is your level of knowledge in Blockchain/AI?",
-        "order": 5,
+        "order": 6,
         "options": [
           "Beginner",
           "Intermediate",
@@ -83,7 +100,7 @@ export const DEFAULT_FORM_CONFIGS: Record<string, FormConfigData> = {
         "name": "how_did_you_hear",
         "type": "select",
         "label": "How did you hear about Web3ladies?",
-        "order": 6,
+        "order": 7,
         "options": [
           "Through a Friend ",
           "Word of Mouth ",
@@ -102,7 +119,7 @@ export const DEFAULT_FORM_CONFIGS: Record<string, FormConfigData> = {
         "name": "acknowledgement",
         "type": "select",
         "label": "Acknowledgement",
-        "order": 7,
+        "order": 8,
         "options": [
           "Yes ",
           "No"
