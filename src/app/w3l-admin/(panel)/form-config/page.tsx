@@ -32,7 +32,7 @@ const FORM_LABELS: Record<string, string> = {
   membership: "Membership Application",
 };
 
-const FIELD_TYPES = ["text", "email", "textarea", "select"];
+const FIELD_TYPES = ["text", "email", "textarea", "select", "country"];
 
 const newField = (): FormFieldConfig => ({
   name: `field_${Date.now()}`,
