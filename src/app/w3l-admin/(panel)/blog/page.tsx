@@ -14,6 +14,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { createClient } from "@/lib/supabase/client";
 import { useAdminRows } from "@/components/admin/use-admin-rows";
 import type { BlogPostRow } from "@/lib/types";
+import { DEFAULT_STORY_TOPIC, STORY_TOPICS } from "@/lib/story-topics";
+
+type StoryTopic = (typeof STORY_TOPICS)[number];
 
 const EMPTY = {
   title: "",
@@ -21,7 +24,7 @@ const EMPTY = {
   excerpt: "",
   content: "",
   author_name: "",
-  category: "News",
+  category: DEFAULT_STORY_TOPIC as string,
   is_featured: false,
   is_published: false,
 };
@@ -183,7 +186,11 @@ export default function AdminBlogPage() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {["News", "Announcement", "Report", "Story", "Guide"].map((v) => (
+                    {[
+                      ...STORY_TOPICS,
+                      // keep an older post's category selectable until it's changed
+                      ...(STORY_TOPICS.includes(form.category as StoryTopic) ? [] : [form.category]),
+                    ].map((v) => (
                       <SelectItem key={v} value={v}>
                         {v}
                       </SelectItem>
