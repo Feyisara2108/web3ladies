@@ -13,6 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { createClient } from "@/lib/supabase/client";
+import { COUNTRIES } from "@/lib/countries";
 import {
   DEFAULT_FORM_CONFIGS,
   type FormConfigData,
@@ -143,13 +144,13 @@ export function ConfigForm({
       <form onSubmit={handleSubmit} className="space-y-4">
         {fields.map((f) => (
           <div key={f.name} className="space-y-1.5">
-            {f.type === "select" ? (
+            {f.type === "select" || f.type === "country" ? (
               <Select value={values[f.name] || ""} onValueChange={(v) => set(f.name, v)}>
                 <SelectTrigger>
                   <SelectValue placeholder={f.placeholder} />
                 </SelectTrigger>
-                <SelectContent>
-                  {(f.options ?? []).map((o) => (
+                <SelectContent className="max-h-72">
+                  {(f.type === "country" ? COUNTRIES : (f.options ?? [])).map((o) => (
                     <SelectItem key={o} value={o}>
                       {o}
                     </SelectItem>
