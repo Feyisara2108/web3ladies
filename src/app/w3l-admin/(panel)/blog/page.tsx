@@ -76,7 +76,10 @@ export default function AdminBlogPage() {
       category: form.category,
       is_featured: form.is_featured,
       is_published: form.is_published,
-      published_at: form.is_published ? new Date().toISOString() : null,
+      // keep the original publish date when editing an already-published post
+      published_at: form.is_published
+        ? (posts.find((p) => p.id === editingId)?.published_at ?? new Date().toISOString())
+        : null,
     };
     const table = createClient().from("blog_posts");
     const { error } = editingId
